@@ -85,7 +85,7 @@
 
   <div class="note">
     Live prices from Hyperliquid's public API every 30s (mid price, or mark if no mid).<br>
-    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver & PAXG 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. A close typed in the list overrides it (shown with "fixed").<br>
+    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver & PAXG 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. Where the official close has been published to the tracker it's used instead, marked ✓. A close typed in the list overrides both (shown with "fixed").<br>
     <span style="color:var(--warn)">⚠ check</span> appears on any move over 15%.
   </div>
 </div>
@@ -144,6 +144,16 @@ const API = "https://api.hyperliquid.xyz/info";
 const KEY = "overnightTrackerCfg_v4";
 let dexList = null, lastMarkets = [];
 const baseCache = {}; // coin|closeMs -> price
+let official = {};      // { "YYYY-MM-DD": { coin: close } }
+async function loadOfficial() {
+  try { const r = await fetch("closes.json?t=" + Math.floor(Date.now() / 300000), { cache:"no-store" }); if (r.ok) official = await r.json(); } catch(e) {}
+}
+function officialClose(coin, sessionKey, closeMs) {
+  const S = SESSIONS[sessionKey] || SESSIONS.US;
+  const p = tzParts(closeMs, S.tz);
+  const day = official[`${p.y}-${pad(p.mo)}-${pad(p.d)}`];
+  return day && isFinite(day[coin]) ? day[coin] : NaN;
+}
 
 function loadCfg() { try { return localStorage.getItem(KEY) || DEFAULT_CFG; } catch(e) { return DEFAULT_CFG; } }
 function saveCfg(t) { try { localStorage.setItem(KEY, t); } catch(e) {} }
@@ -353,7 +363,7 @@ async function update() {
   const status = document.getElementById("status");
   const now = Date.now();
   try {
-    const markets = await fetchMarkets(items, false);
+    const [markets] = await Promise.all([fetchMarkets(items, false), loadOfficial()]);
     if (!markets.length) throw new Error("no data");
     const byCoin = Object.fromEntries(markets.map(m => [m.coin, m.px]));
 
@@ -370,8 +380,9 @@ async function update() {
       const px = byCoin[it.coin];
       if (px === undefined) return `<tr><td>${it.name}</td><td></td><td class="na">Not listed</td><td class="na">—</td><td class="na">—</td><td class="na hide-sm">—</td></tr>`;
       const closeMs = lastCloseMs(it.session, now);
-      let close = it.close, fixed = isFinite(close);
-      if (!fixed) close = closeMs ? await baseline(it.coin, closeMs) : NaN;
+      let close = it.close, fixed = isFinite(close), offic = false;
+      if (!fixed && closeMs) { const o = officialClose(it.coin, it.session, closeMs); if (isFinite(o)) { close = o; offic = true; } }
+      if (!fixed && !offic) close = closeMs ? await baseline(it.coin, closeMs) : NaN;
       if (!isFinite(close)) return `<tr><td>${it.name}</td><td></td><td>${fmtPx(px)}</td><td class="na">—</td><td class="na">—</td><td class="na hide-sm">—</td></tr>`;
       const raw = closeMs ? await chartPoints(it.coin, closeMs, now) : [];
       const pts = closeMs ? series(raw, closeMs, close, now, px) : [];
@@ -380,7 +391,7 @@ async function update() {
       const s = ch > 0 ? "+" : "";
       const warn = Math.abs(pct) > 15 ? `<span class="warn">⚠ check</span>` : "";
       const open = openCoin === it.coin;
-      let html = `<tr class="r${open ? " open" : ""}" data-coin="${it.coin}"><td>${it.name}${warn}</td><td class="sp">${sparkSVG(pts, close, ch >= 0)}</td><td>${fmtPx(px)}</td><td>${fmtPx(close)}${fixed ? ' <span class="man">fixed</span>' : ""}</td><td class="${cls}">${s}${fmt(pct)}%</td><td class="${cls} hide-sm">${s}${fmtPx(ch)}</td></tr>`;
+      let html = `<tr class="r${open ? " open" : ""}" data-coin="${it.coin}"><td>${it.name}${warn}</td><td class="sp">${sparkSVG(pts, close, ch >= 0)}</td><td>${fmtPx(px)}</td><td>${fmtPx(close)}${fixed ? ' <span class="man">fixed</span>' : offic ? ' <span class="man">✓</span>' : ""}</td><td class="${cls}">${s}${fmt(pct)}%</td><td class="${cls} hide-sm">${s}${fmtPx(ch)}</td></tr>`;
       if (open) html += `<tr class="detail"><td colspan="6">${bigSVG(it.coin)}</td></tr>`;
       return html;
     }));

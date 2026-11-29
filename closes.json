@@ -1,0 +1,7 @@
+{
+  "_note": "Official closes keyed by the session's local close date (YYYY-MM-DD). Used instead of the perp's price at the bell when the date matches.",
+  "2026-11-27": {
+    "xyz:SP500": 7297.49,
+    "xyz:XYZ100": 26726.39
+  }
+}
