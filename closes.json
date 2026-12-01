@@ -21,6 +21,17 @@
     "xyz:MRVL": 144.93,
     "xyz:MU": 690.46,
     "xyz:SNDK": 89.83,
-    "xyz:XYZ100": 27065.43
+    "xyz:XYZ100": 27065.43,
+    "xyz:INTC": 59.2,
+    "xyz:CBRS": 99.56
+  },
+  "2026-12-01": {
+    "xyz:SP500": 7404.2,
+    "xyz:XYZ100": 27523.77,
+    "xyz:AAPL": 351.19,
+    "xyz:MSFT": 475.46,
+    "xyz:GOOGL": 299.98,
+    "xyz:META": 647.97,
+    "xyz:TSLA": 424.46
   }
 }
