@@ -32,6 +32,20 @@
     "xyz:MSFT": 475.46,
     "xyz:GOOGL": 299.98,
     "xyz:META": 647.97,
-    "xyz:TSLA": 424.46
+    "xyz:TSLA": 424.46,
+    "xyz:NVDA": 156.67,
+    "xyz:AMZN": 262.48,
+    "xyz:ANT": 110.76,
+    "xyz:SPCX": 137.5,
+    "xyz:TSM": 378.32,
+    "xyz:AVGO": 341.86,
+    "xyz:AMD": 463.7,
+    "xyz:INTC": 62.54,
+    "xyz:MU": 731.58,
+    "xyz:MRVL": 153.67,
+    "xyz:SNDK": 93.87
+  },
+  "2026-12-02": {
+    "xyz:NVDA": 151.8
   }
 }
