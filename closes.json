@@ -46,6 +46,14 @@
     "xyz:SNDK": 93.87
   },
   "2026-12-02": {
-    "xyz:NVDA": 151.8
+    "xyz:NVDA": 151.72,
+    "xyz:SP500": 7401.26,
+    "xyz:XYZ100": 27367.55,
+    "xyz:TSLA": 424.59,
+    "xyz:ANT": 111.78,
+    "xyz:SPCX": 139.87,
+    "xyz:INTC": 60.5,
+    "xyz:MRVL": 153.92,
+    "xyz:CBRS": 122.29
   }
 }
