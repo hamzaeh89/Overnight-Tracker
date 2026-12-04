@@ -54,6 +54,19 @@
     "xyz:SPCX": 139.87,
     "xyz:INTC": 60.5,
     "xyz:MRVL": 153.92,
-    "xyz:CBRS": 122.29
+    "xyz:CBRS": 122.29,
+    "xyz:SNDK": 90.07
+  },
+  "2026-12-03": {
+    "xyz:SP500": 7405.98,
+    "xyz:XYZ100": 27610.99,
+    "xyz:NVDA": 150.57,
+    "xyz:MSFT": 467.11,
+    "xyz:TSLA": 424.76,
+    "xyz:ANT": 121.04,
+    "xyz:SPCX": 138.74,
+    "xyz:AMD": 490.43,
+    "xyz:MU": 761.1,
+    "xyz:SNDK": 101.12
   }
 }
