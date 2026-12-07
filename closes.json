@@ -71,6 +71,20 @@
   },
   "2026-12-04": {
     "xyz:SP500": 7297.07,
-    "xyz:XYZ100": 26895.39
+    "xyz:XYZ100": 26895.39,
+    "xyz:NVDA": 138.81,
+    "xyz:AAPL": 345.87,
+    "xyz:MSFT": 450.0,
+    "xyz:GOOGL": 285.39,
+    "xyz:AMZN": 254.52,
+    "xyz:META": 625.7,
+    "xyz:TSLA": 410.65,
+    "xyz:ANT": 126.0,
+    "xyz:SPCX": 132.01,
+    "xyz:AVGO": 317.18,
+    "xyz:AMD": 451.14,
+    "xyz:INTC": 58.51,
+    "xyz:SNDK": 102.46,
+    "xyz:CRWV": 47.94
   }
 }
