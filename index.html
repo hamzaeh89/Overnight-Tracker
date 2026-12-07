@@ -85,7 +85,7 @@
 
   <div class="note">
     Live prices from Hyperliquid's public API every 30s (mid price, or mark if no mid).<br>
-    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver & PAXG 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. Where the official close has been published to the tracker it's used instead, marked ✓. A close typed in the list overrides both (shown with "fixed").<br>
+    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver, PAXG & Bitcoin 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. Where the official close has been published to the tracker it's used instead, marked ✓. A close typed in the list overrides both (shown with "fixed").<br>
     <span style="color:var(--warn)">⚠ check</span> appears on any move over 15%.
   </div>
 </div>
@@ -94,6 +94,7 @@ const DEFAULT_CFG = `# Indices
 xyz:SP500
 xyz:XYZ100
 mkts:SMALL2000
+BTC
 
 # Precious Metals
 xyz:GOLD
@@ -131,8 +132,8 @@ xyz:JP225
 xyz:SOFTBANK`;
 
 // Home-market session for names that don't trade on US hours.
-// Gold, silver and PAXG use the US 4:00 PM ET price (user preference).
-const SESSION_OF = { GOLD:"US", SILVER:"US", PAXG:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE", SOFTBANK:"TSE", KR200:"KRX", JP225:"TSE" };
+// Bitcoin (24/7), gold, silver and PAXG use the US 4:00 PM ET price (user preference).
+const SESSION_OF = { BTC:"US", GOLD:"US", SILVER:"US", PAXG:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE", SOFTBANK:"TSE", KR200:"KRX", JP225:"TSE" };
 
 // Close times and holidays (weekdays the market is shut). Early closes override the time for that date.
 const SESSIONS = {
