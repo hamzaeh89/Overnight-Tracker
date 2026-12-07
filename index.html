@@ -123,11 +123,14 @@ xyz:SMSN
 xyz:KIOXIA
 xyz:CBRS
 xyz:DRAM
-xyz:SNDK`;
+xyz:SNDK
+
+# Japan
+xyz:SOFTBANK`;
 
 // Home-market session for names that don't trade on US hours.
 // Gold, silver and PAXG use the US 4:00 PM ET price (user preference).
-const SESSION_OF = { GOLD:"US", SILVER:"US", PAXG:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE" };
+const SESSION_OF = { GOLD:"US", SILVER:"US", PAXG:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE", SOFTBANK:"TSE" };
 
 // Close times and holidays (weekdays the market is shut). Early closes override the time for that date.
 const SESSIONS = {
