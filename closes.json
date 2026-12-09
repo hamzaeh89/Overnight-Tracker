@@ -93,6 +93,14 @@
     "xyz:NVDA": 130.87,
     "xyz:META": 650.6,
     "xyz:TSLA": 368.12,
-    "xyz:SPCX": 128.2
+    "xyz:SPCX": 128.2,
+    "xyz:MSFT": 458.57
+  },
+  "2026-12-08": {
+    "xyz:SP500": 7257.08,
+    "xyz:XYZ100": 26691.38,
+    "xyz:NVDA": 129.86,
+    "xyz:MSFT": 476.88,
+    "xyz:SPCX": 135.13
   }
 }
