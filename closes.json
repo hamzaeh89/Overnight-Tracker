@@ -125,6 +125,16 @@
     "xyz:SNDK": 85.43
   },
   "2026-12-11": {
-    "xyz:SP500": 7066.17
+    "xyz:SP500": 7066.17,
+    "xyz:NVDA": 127.53,
+    "xyz:TSLA": 349.17,
+    "xyz:AAPL": 338.65,
+    "xyz:META": 687.34,
+    "xyz:MSFT": 439.91,
+    "xyz:AVGO": 350.8,
+    "xyz:AMD": 420.28,
+    "xyz:CBRS": 105.31,
+    "xyz:SPCX": 144.76,
+    "xyz:CRWV": 40.75
   }
 }
