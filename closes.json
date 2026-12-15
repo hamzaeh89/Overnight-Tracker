@@ -135,6 +135,28 @@
     "xyz:AMD": 420.28,
     "xyz:CBRS": 105.31,
     "xyz:SPCX": 144.76,
-    "xyz:CRWV": 40.75
+    "xyz:CRWV": 40.75,
+    "xyz:GOOGL": 268.85,
+    "xyz:AMZN": 252.39,
+    "xyz:INTC": 54.65,
+    "xyz:MU": 756.75,
+    "xyz:SNDK": 85.59,
+    "xyz:MRVL": 148.86
+  },
+  "2026-12-14": {
+    "xyz:SP500": 6984.58,
+    "xyz:XYZ100": 25951.63,
+    "xyz:NVDA": 123.62,
+    "xyz:AAPL": 332.67,
+    "xyz:MSFT": 428.19,
+    "xyz:META": 659.14,
+    "xyz:TSLA": 362.57,
+    "xyz:ANT": 123.21,
+    "xyz:SPCX": 146.95,
+    "xyz:AMD": 408.5
+  },
+  "2026-12-15": {
+    "xyz:SP500": 6893.46,
+    "xyz:XYZ100": 25728.48
   }
 }
