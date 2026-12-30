@@ -281,5 +281,20 @@
     "xyz:ANT": 154.16,
     "xyz:SPCX": 154.47
   },
+  "2026-12-29": {
+    "xyz:SP500": 7393.4,
+    "xyz:NVDA": 140.11,
+    "xyz:AAPL": 343.4,
+    "xyz:MSFT": 461.84,
+    "xyz:GOOGL": 285.55,
+    "xyz:AMZN": 273.99,
+    "xyz:META": 722.07,
+    "xyz:TSLA": 384.24,
+    "xyz:ANT": 150.34,
+    "xyz:SPCX": 154.5,
+    "xyz:AVGO": 397.98,
+    "xyz:AMD": 476.95,
+    "xyz:MU": 712.35
+  },
   "_note": "Official closes keyed by the session's local close date (YYYY-MM-DD). Used instead of the perp's price at the bell when the date matches."
 }
