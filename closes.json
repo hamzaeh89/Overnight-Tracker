@@ -1,4 +1,5 @@
 {
+  "_note": "Official closes keyed by the session's local close date (YYYY-MM-DD). Used instead of the perp's price at the bell when the date matches.",
   "2026-11-27": {
     "xyz:SP500": 7297.49,
     "xyz:XYZ100": 26726.39
@@ -296,5 +297,19 @@
     "xyz:AMD": 476.95,
     "xyz:MU": 712.35
   },
-  "_note": "Official closes keyed by the session's local close date (YYYY-MM-DD). Used instead of the perp's price at the bell when the date matches."
+  "2026-12-30": {
+    "xyz:SP500": 7331.44,
+    "xyz:NVDA": 136.67,
+    "xyz:AAPL": 339.98,
+    "xyz:MSFT": 462.17,
+    "xyz:GOOGL": 282.05,
+    "xyz:AMZN": 271.84,
+    "xyz:META": 705.19,
+    "xyz:TSLA": 387.54,
+    "xyz:ANT": 153.37,
+    "xyz:SPCX": 151.0,
+    "xyz:AVGO": 393.69,
+    "xyz:AMD": 473.05,
+    "xyz:MU": 698.22
+  }
 }
