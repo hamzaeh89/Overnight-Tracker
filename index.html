@@ -93,8 +93,13 @@
 const DEFAULT_CFG = `# Indices
 xyz:SP500
 xyz:XYZ100
-mkts:SMALL2000
 BTC
+
+# Rates
+xyz:TLT
+para:2Y
+para:10Y
+para:30Y
 
 # Precious Metals
 xyz:GOLD
@@ -171,6 +176,21 @@ function officialClose(coin, sessionKey, closeMs) {
 
 function loadCfg() { try { return localStorage.getItem(KEY) || DEFAULT_CFG; } catch(e) { return DEFAULT_CFG; } }
 function saveCfg(t) { try { localStorage.setItem(KEY, t); } catch(e) {} }
+// One-time update of a list already saved in this browser: drop the empty Russell market, add rates.
+function migrateCfg() {
+  try {
+    const done = KEY + "_rates", saved = localStorage.getItem(KEY);
+    if (localStorage.getItem(done)) return;
+    if (saved) {
+      const lines = saved.split("\n").filter(l => !/^\s*mkts:SMALL2000(\s|$)/i.test(l));
+      const have = new Set(lines.map(l => l.trim().split(/\s+/)[0].toUpperCase()));
+      const add = ["xyz:TLT", "para:2Y", "para:10Y", "para:30Y"].filter(c => !have.has(c.toUpperCase()));
+      localStorage.setItem(KEY, lines.join("\n").trimEnd() + (add.length ? "\n\n# Rates\n" + add.join("\n") : ""));
+    }
+    localStorage.setItem(done, "1");
+  } catch(e) {}
+}
+migrateCfg();
 
 function parseCfg(t) {
   const out = [];
