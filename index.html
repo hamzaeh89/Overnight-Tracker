@@ -85,7 +85,7 @@
 
   <div class="note">
     Live prices from Hyperliquid's public API every 30s (mid price, or mark if no mid).<br>
-    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver, PAXG & Bitcoin 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. Where the official close has been published to the tracker it's used instead, marked ✓. A close typed in the list overrides both (shown with "fixed").<br>
+    <b>Last close</b> = the perp's price at the bell of the most recent session of its home market (US stocks, indices, gold, silver, PAXG, oil (CL = WTI, BRENTOIL = Brent) & Bitcoin 4:00 PM ET; Korea 3:30 PM KST; Tokyo 3:30 PM JST). While the market is open, the perp tracks the official price, so this lands within a few cents of the official close and updates itself every day. Where the official close has been published to the tracker it's used instead, marked ✓. A close typed in the list overrides both (shown with "fixed").<br>
     <span style="color:var(--warn)">⚠ check</span> appears on any move over 15%.
   </div>
 </div>
@@ -101,10 +101,12 @@ para:2Y
 para:10Y
 para:30Y
 
-# Precious Metals
+# Commodities
 xyz:GOLD
 xyz:SILVER
 PAXG
+xyz:CL
+xyz:BRENTOIL
 
 # Magnificent 7
 xyz:NVDA
@@ -142,8 +144,8 @@ xyz:JP225
 xyz:SOFTBANK`;
 
 // Home-market session for names that don't trade on US hours.
-// Bitcoin (24/7), gold, silver and PAXG use the US 4:00 PM ET price (user preference).
-const SESSION_OF = { BTC:"US", GOLD:"US", SILVER:"US", PAXG:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE", SOFTBANK:"TSE", KR200:"KRX", JP225:"TSE" };
+// Bitcoin (24/7), gold, silver, PAXG and oil use the US 4:00 PM ET price (user preference).
+const SESSION_OF = { BTC:"US", GOLD:"US", SILVER:"US", PAXG:"US", CL:"US", BRENTOIL:"US", SKHX:"KRX", SMSN:"KRX", KIOXIA:"TSE", SOFTBANK:"TSE", KR200:"KRX", JP225:"TSE" };
 
 // Close times and holidays (weekdays the market is shut). Early closes override the time for that date.
 const SESSIONS = {
@@ -191,6 +193,27 @@ function migrateCfg() {
   } catch(e) {}
 }
 migrateCfg();
+// One-time update of a saved list: add oil next to the metals.
+function migrateOil() {
+  try {
+    const done = KEY + "_oil", saved = localStorage.getItem(KEY);
+    if (localStorage.getItem(done)) return;
+    if (saved) {
+      const lines = saved.trimEnd().split("\n").map(l => /^\s*#+\s*Precious Metals\s*$/i.test(l) ? "# Commodities" : l);
+      const coin = l => l.trim().split(/\s+/)[0].toUpperCase();
+      const have = new Set(lines.map(coin));
+      const add = ["xyz:CL", "xyz:BRENTOIL"].filter(c => !have.has(c.toUpperCase()));
+      const at = Math.max(...["XYZ:GOLD", "XYZ:SILVER", "PAXG"].map(c => lines.map(coin).lastIndexOf(c)));
+      if (add.length) {
+        if (at >= 0) lines.splice(at + 1, 0, ...add);
+        else lines.push("", "# Commodities", ...add);
+      }
+      localStorage.setItem(KEY, lines.join("\n"));
+    }
+    localStorage.setItem(done, "1");
+  } catch(e) {}
+}
+migrateOil();
 
 function parseCfg(t) {
   const out = [];
